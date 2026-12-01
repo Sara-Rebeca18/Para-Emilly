@@ -1,0 +1,387 @@
+/* ==========================================================
+   Uma Galáxia de Memórias — estilos
+   Paleta: #05050B · #10152C · #30204F · #9875E8 · #8BC8FF · #EAE6F5
+   ========================================================== */
+
+:root {
+  --space: #05050B;
+  --deep: #10152C;
+  --purple: #30204F;
+  --violet: #9875E8;
+  --sky: #8BC8FF;
+  --soft: #EAE6F5;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+           "Noto Serif", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--space);
+  color: var(--soft);
+  font-family: var(--sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(120% 85% at 50% 40%, rgba(48, 32, 79, .55) 0%, rgba(16, 21, 44, .8) 40%, rgba(5, 5, 11, 1) 78%),
+    var(--space);
+}
+
+/* ---------- Palco / canvas ---------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#galaxy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;           /* os gestos são tratados em JS */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+#galaxy.is-dragging { cursor: grabbing; }
+
+/* ---------- Indicação do núcleo ---------- */
+.core-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 290px;
+  margin-left: -145px;
+  text-align: center;
+  pointer-events: none;
+  opacity: var(--o, 1);
+  will-change: transform, opacity;
+}
+
+.core-label__inner {
+  padding: 14px 16px 12px;
+  background: radial-gradient(closest-side, rgba(5, 5, 11, .78) 0%, rgba(5, 5, 11, .5) 65%, rgba(5, 5, 11, 0) 100%);
+  transition: opacity .9s ease;
+}
+body.is-reading .core-label__inner { opacity: 0; }
+
+.core-label__text {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--soft);
+  text-shadow: 0 0 14px rgba(152, 117, 232, .55);
+}
+
+.core-label__hint {
+  margin: 8px 0 0;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sky);
+  opacity: .8;
+  animation: hint-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: .38; }
+  50%      { opacity: .95; }
+}
+
+/* ---------- HUD discreto ---------- */
+.hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(22px + var(--safe-b));
+  margin: 0;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--soft);
+  opacity: .5;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+.hud.is-hidden, body.is-reading .hud { opacity: 0; }
+
+.reset {
+  position: absolute;
+  right: calc(16px + var(--safe-r));
+  bottom: calc(16px + var(--safe-b));
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(139, 200, 255, .22);
+  border-radius: 50%;
+  background: rgba(16, 21, 44, .55);
+  color: var(--sky);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.9);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reset.is-visible { opacity: .85; pointer-events: auto; transform: none; }
+body.is-reading .reset { opacity: 0; pointer-events: none; }
+.reset:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only:focus-visible {
+  width: auto; height: auto; margin: 0;
+  clip: auto;
+  left: 12px; top: 12px;
+  padding: 8px 12px;
+  background: var(--deep);
+  color: var(--soft);
+  border-radius: 8px;
+  z-index: 5;
+}
+
+/* ---------- A carta ---------- */
+.letter {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: calc(10px + var(--safe-t)) calc(10px + var(--safe-r)) calc(10px + var(--safe-b)) calc(10px + var(--safe-l));
+  background: radial-gradient(120% 90% at 50% 50%, rgba(5, 5, 11, .25), rgba(5, 5, 11, .72));
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .9s ease, visibility 0s linear .9s;
+}
+.letter.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 1s ease .15s, visibility 0s;
+}
+
+.letter__sheet {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 20px;
+  border: 1px solid rgba(152, 117, 232, .24);
+  background:
+    linear-gradient(180deg, rgba(16, 21, 44, .9) 0%, rgba(10, 10, 24, .94) 55%, rgba(5, 5, 11, .96) 100%);
+  box-shadow:
+    0 0 0 1px rgba(139, 200, 255, .04) inset,
+    0 20px 70px rgba(0, 0, 0, .65),
+    0 0 90px rgba(152, 117, 232, .16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+
+  /* animação de abertura: a folha se desdobra a partir do centro */
+  clip-path: inset(46% 6% 46% 6% round 20px);
+  transform: translateY(14px) scale(.97);
+  transition: clip-path .95s cubic-bezier(.22, .8, .2, 1), transform 1.1s cubic-bezier(.22, .8, .2, 1);
+}
+.letter.is-open .letter__sheet {
+  clip-path: inset(0 0 0 0 round 20px);
+  transform: none;
+  transition-delay: .2s;
+}
+
+.letter__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(234, 230, 245, .14);
+  border-radius: 50%;
+  background: rgba(5, 5, 11, .45);
+  color: var(--soft);
+  opacity: .65;
+  cursor: pointer;
+  transition: opacity .3s ease, background .3s ease;
+}
+.letter__close:hover, .letter__close:focus-visible { opacity: 1; background: rgba(48, 32, 79, .7); }
+.letter__close:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+.letter__scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;               /* a carta rola; gestos da galáxia não interferem */
+  -webkit-overflow-scrolling: touch;
+  padding: 56px clamp(22px, 7vw, 54px) 18px;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(152, 117, 232, .35) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34px, #000 calc(100% - 26px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 34px, #000 calc(100% - 26px), transparent 100%);
+}
+.letter__scroll::-webkit-scrollbar { width: 4px; }
+.letter__scroll::-webkit-scrollbar-thumb { background: rgba(152, 117, 232, .35); border-radius: 4px; }
+
+/* Cabeçalho */
+.letter__head { text-align: center; margin: 0 0 2.2rem; }
+
+.letter__kicker {
+  margin: 0 0 1.6rem;
+  font-size: 10px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--sky);
+  opacity: .6;
+}
+
+.letter__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(34px, 10vw, 46px);
+  line-height: 1.1;
+  color: var(--soft);
+  text-shadow: 0 0 28px rgba(152, 117, 232, .5);
+}
+
+.letter__epigraph {
+  max-width: 24em;
+  margin: 1.1rem auto 0;
+  font-family: var(--serif);
+  font-size: clamp(15px, 4.1vw, 17px);
+  line-height: 1.6;
+  color: var(--sky);
+  opacity: .88;
+}
+
+.letter__ornament {
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 1.8rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--violet), transparent);
+  position: relative;
+}
+.letter__ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 5px; height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--soft);
+  box-shadow: 0 0 10px 2px rgba(152, 117, 232, .8);
+}
+
+/* Corpo da carta */
+.letter__body {
+  max-width: 34em;
+  margin: 0 auto;
+  font-family: var(--serif);
+  font-size: clamp(17px, 4.7vw, 19.5px);
+  line-height: 1.78;
+  color: rgba(234, 230, 245, .93);
+  text-align: left;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.letter__body p { margin: 0 0 1.3em; }
+
+.letter__body .dedicatoria {
+  text-align: center;
+  font-style: italic;
+  color: var(--sky);
+  opacity: .9;
+  margin-bottom: 2em;
+  hyphens: none;
+}
+
+.letter__body .saudacao { color: #fff; font-size: 1.06em; margin-bottom: 1.1em; }
+
+/* frases curtas isoladas ganham um pouco mais de respiro */
+.letter__body .pausa {
+  margin-top: 1.7em;
+  margin-bottom: 1.7em;
+  color: #fff;
+  text-shadow: 0 0 22px rgba(152, 117, 232, .35);
+}
+
+.letter__body .fecho { margin-top: 2.2em; font-style: italic; color: var(--soft); }
+
+.letter__body .assinatura {
+  margin: .4em 0 0;
+  text-align: right;
+  font-style: italic;
+  font-size: 1.9em;
+  line-height: 1.2;
+  color: var(--soft);
+  text-shadow: 0 0 24px rgba(152, 117, 232, .7);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 2.4s ease .3s, transform 2.4s ease .3s;
+}
+.letter__body .assinatura.is-visible { opacity: 1; transform: none; }
+
+.letter__end { height: 3.2rem; }
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 700px) {
+  .letter { padding: 28px; }
+  .letter__sheet { height: min(100%, 880px); }
+  .core-label__text { font-size: 17px; }
+  .core-label { width: 300px; margin-left: -150px; }
+}
+
+/* ---------- Preferência por menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .core-label__hint { animation: none; opacity: .85; }
+  .letter, .letter.is-open { transition: opacity .3s ease, visibility 0s; }
+  .letter__sheet, .letter.is-open .letter__sheet {
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+  .letter__body .assinatura { opacity: 1; transform: none; transition: none; }
+  .hud, .reset, .core-label__inner { transition-duration: .01s; }
+}
