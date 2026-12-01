@@ -1,0 +1,15 @@
+UMA GALÁXIA DE MEMÓRIAS
+=======================
+Abrir: dê dois toques em index.html (funciona offline, sem servidor).
+Para enviar ao celular de alguém: hospede a pasta inteira (Netlify Drop, GitHub Pages, etc.)
+e compartilhe o link.
+
+Arquivos
+  index.html        estrutura + a carta completa (texto idêntico ao original)
+  css/style.css     visual, tipografia, janela da carta
+  js/data.js        palavras e trechos literais usados na galáxia
+  js/galaxy.js      renderização (canvas) e gestos
+  js/main.js        abrir/fechar a carta
+
+Gestos: arrastar = explorar · pinça = zoom · girar dois dedos = girar a galáxia ·
+toque em palavra = destacar · duplo toque = zoom rápido · toque no núcleo = abrir a carta.
