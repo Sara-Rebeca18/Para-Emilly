@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#05050B">
+  <meta name="color-scheme" content="dark">
+  <title>Uma Galáxia de Memórias</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="stage" id="stage">
+    <canvas id="galaxy" role="img"
+      aria-label="Uma galáxia espiral formada por palavras e trechos de uma carta. Arraste para explorar, aproxime dois dedos para entrar na galáxia e toque no centro para abrir a carta."></canvas>
+
+    <!-- Indicação junto ao núcleo (acompanha o núcleo ao explorar) -->
+    <div class="core-label" id="coreLabel" aria-hidden="true">
+      <div class="core-label__inner">
+        <p class="core-label__text">Há um universo inteiro escondido nestas palavras.</p>
+        <p class="core-label__hint">Toque no centro para descobrir.</p>
+      </div>
+    </div>
+
+    <p class="hud" id="hud" aria-hidden="true">aproxime os dedos para entrar na galáxia</p>
+
+    <button class="reset" id="resetBtn" type="button" aria-label="Voltar à visão geral da galáxia">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="12" cy="12" r="8.5" opacity=".55"/><circle cx="12" cy="12" r="3.2"/>
+        <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" opacity=".7"/>
+      </svg>
+    </button>
+
+    <button class="sr-only" id="openBtn" type="button">Abrir a carta</button>
+  </main>
+
+  <!-- A carta -->
+  <div class="letter" id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle" aria-hidden="true">
+    <div class="letter__sheet" id="sheet">
+      <button class="letter__close" id="closeBtn" type="button" aria-label="Fechar a carta e voltar à galáxia">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <div class="letter__scroll" id="letterScroll" tabindex="-1">
+        <header class="letter__head">
+          <p class="letter__kicker">Uma galáxia de memórias</p>
+          <h1 class="letter__title" id="letterTitle">Para Emilly.</h1>
+          <p class="letter__epigraph">Algumas pessoas se tornam lembranças. Outras se tornam universos inteiros.</p>
+          <span class="letter__ornament" aria-hidden="true"></span>
+        </header>
+
+        <article class="letter__body" lang="pt-BR">
+          <p class="dedicatoria">À Emilly, com tudo aquilo que meus olhos encontraram em você.</p>
+          <p class="saudacao">Minha querida Emilly,</p>
+          <p>Existem tantas coisas que gostaria de lhe dizer que, sinceramente, não sei se estas páginas serão suficientes. Há lembranças que ainda vivem tão nítidas em minha memória, sentimentos que atravessaram diferentes épocas e pequenas particularidades suas que, mesmo depois de tanto tempo, continuam sendo capazes de despertar alguma coisa em mim.</p>
+          <p>Por isso, gostaria de começar falando de você. Não necessariamente daquilo que fomos, tampouco de tudo aquilo que aconteceu entre nós, mas da menina que conheci, da amiga que admirei e da irmã que, em determinado momento, passei a enxergar.</p>
+          <p class="pausa">Gostaria que soubesse o quanto você foi bonita aos meus olhos.</p>
+          <p>E não falo somente da sua aparência, embora pudesse escrever páginas inteiras sobre ela. Havia algo nos seus detalhes que me prendia a atenção de uma maneira quase absurda. Seus cachinhos, seus olhos, seu sorriso, sua risadinha, a maneira como andava, as expressões que fazia sem perceber. Eu reparava em coisas tão pequenas que talvez você sequer imaginasse que alguém pudesse notar.</p>
+          <p class="pausa">Às vezes, penso que você nunca teve a dimensão do quanto era admirada por mim.</p>
+          <p>Você tinha uma facilidade absurda de se tornar interessante sem sequer tentar. Podia estar simplesmente contando alguma bobagem, fazendo alguma brincadeira ou falando sobre o acontecimento mais insignificante do seu dia, e eu encontrava motivos para gostar ainda mais de você.</p>
+          <p class="pausa">Era quase injusto o quanto eu conseguia encontrar beleza em suas particularidades.</p>
+          <p>Seus olhos tinham uma beleza que dificilmente saberia descrever. Seu sorriso parecia possuir uma identidade própria, e sua risada era daquelas coisas que a gente reconheceria mesmo depois de muito tempo. Seus cachos mereciam um capítulo inteiro na minha admiração. E havia também sua maneira de caminhar, suas expressões, suas manias e aqueles pequenos movimentos que provavelmente passavam despercebidos por você, mas que meus olhos pareciam fazer questão de guardar.</p>
+          <p class="pausa">Eu gostava de você nos detalhes.</p>
+          <p>Talvez seja por isso que, quando penso em tudo, não me vêm à cabeça apenas acontecimentos importantes. Lembro de coisas completamente idiotas, situações que provavelmente não mereceriam sequer dois minutos de atenção para qualquer outra pessoa, mas que, por terem acontecido com você, acabaram recebendo um lugar especial na minha memória.</p>
+          <p>Lembro da época da pandemia, das nossas atividades online e daquele sorteio que deveria ser uma coisa simples, mas acabou se tornando uma das minhas pequenas demonstrações de falta de vergonha. Você tinha uma resposta, eu a copiei e colei rapidamente, tudo na esperança de que o professor sorteasse justamente o meu nome.</p>
+          <p class="pausa">Veja só: até nisso você acabou participando das minhas pequenas estratégias.</p>
+          <p>Não sei se você se lembra dessa situação com a mesma nitidez que eu, mas acho engraçado pensar que uma coisa tão besta tenha sobrevivido tanto tempo na minha memória. É uma daquelas lembranças que talvez não tenham importância alguma para o restante do mundo, mas que me fazem sorrir quando aparecem.</p>
+          <p class="pausa">E o CF20...</p>
+          <p class="pausa">Meu Deus, o CF20 merece um capítulo à parte.</p>
+          <p>As nossas palhaçadas, nós batendo prato, aquelas situações que, se alguém tentasse explicar para uma pessoa de fora, provavelmente pareceriam absolutamente sem sentido. E a comida? Emilly, eu não sei se algum dia conseguirei olhar para um mingau de arroz sem me lembrar daquela atrocidade culinária.</p>
+          <p>Aquilo parecia qualquer coisa, menos uma refeição. Se me dissessem que era comida de prisioneiro, eu provavelmente acreditaria. A aparência era uma ofensa, a consistência era uma ameaça e, ainda assim, de alguma maneira, aquilo acabou se tornando parte das nossas histórias.</p>
+          <p>É engraçado como certas pessoas conseguem transformar até uma refeição duvidosa em uma lembrança querida.</p>
+          <p>Mas existe outra lembrança, talvez uma das mais simples e, ao mesmo tempo, uma das mais preciosas que guardo.</p>
+          <p>Lembro de uma sala de aula, de uma professora que acredito que fosse de português, embora fosse mais uma espécie de reforço. Uma senhora já bem velhinha, daquelas professoras que tinham uma maneira muito particular de conduzir as aulas. Eu estava sentada, encostada à parede, em uma cadeira, e você simplesmente vinha até mim e repousava a cabeça sobre meu peito.</p>
+          <p class="pausa">Você me fazia de travesseiro.</p>
+          <p class="pausa">E, meu Deus, como eu gostava daquilo.</p>
+          <p>Talvez você nem imaginasse o quanto aqueles pequenos instantes significavam para mim. Não precisava de abraços demorados, declarações ou qualquer demonstração grandiosa. Bastava aquela sua maneira despreocupada de se aproximar, de descansar a cabeça em mim, de permanecer ali como se fosse a coisa mais natural do mundo.</p>
+          <p class="pausa">Eu poderia ter ficado naquela posição por horas.</p>
+          <p>Gostava de sentir que, por alguns instantes, você encontrava conforto justamente onde eu estava. Havia uma ternura imensa naquela simplicidade, uma intimidade que eu não saberia explicar sem parecer exagerada. Você talvez estivesse apenas procurando uma posição confortável durante a aula, mas eu encontrava naquele gesto um motivo inteiro para guardar o dia.</p>
+          <p>E hoje penso em quantas vezes poderia ter aproveitado mais aqueles pequenos momentos. Quantas vezes poderia ter lhe oferecido um abraço, prolongado uma aproximação ou simplesmente demonstrado o quanto gostava de tê-la tão perto.</p>
+          <p>Se eu soubesse que um dia sentiria tanta saudade de coisas tão pequenas, talvez tivesse prestado ainda mais atenção.</p>
+          <p>Não que eu tenha esquecido. Pelo contrário. Existem gestos que parecem tão insignificantes enquanto acontecem, mas que, anos depois, continuam fazendo morada na gente.</p>
+          <p>Você deitando a cabeça em meu peito, eu encostada à parede, a aula acontecendo ao redor e, para mim, nada daquilo parecia tão importante quanto o pequeno privilégio de ter você ali.</p>
+          <p>Talvez seja essa uma das coisas mais bonitas da amizade: a capacidade de fazer morada nas banalidades. Não precisamos estar vivendo grandes aventuras, conhecendo lugares extraordinários ou protagonizando acontecimentos memoráveis. Às vezes, basta estar no mesmo ambiente, rir de alguma coisa sem sentido, dividir uma situação ridícula ou encontrar conforto no colo improvisado de alguém.</p>
+          <p class="pausa">E eu gostaria que soubesse que guardo essas coisas com um carinho imenso.</p>
+          <p>Não sei quantas outras lembranças ainda estão escondidas em algum canto da minha memória. Provavelmente existem conversas que já esqueci, brincadeiras cujos detalhes se perderam e momentos que não conseguiria reconstruir nem se tentasse. Mas isso não significa que tenham sido insignificantes. Talvez eu não me lembre exatamente do que aconteceu em determinado dia, mas ainda me lembro da sensação boa de ter você fazendo parte dele.</p>
+          <p class="pausa">E acho que isso diz bastante sobre o quanto sua presença significou para mim.</p>
+          <p>Não quero fingir que tudo começou com uma amizade. Houve amor romântico, Emilly. Houve uma época em que eu queria ser mais do que uma amiga, em que imaginava possibilidades, desejava proximidade e me perguntava como seria receber de você um olhar semelhante àquele que eu lhe dedicava.</p>
+          <p>Houve vontade de ser escolhida, de ser lembrada, de ocupar um lugar diferente dos demais. Houve sentimentos que talvez nunca tenham encontrado palavras adequadas e pensamentos que guardei comigo por muito tempo.</p>
+          <p class="pausa">Eu me apaixonei por você.</p>
+          <p>E não quero diminuir isso agora, como se tivesse sido apenas uma fase passageira ou uma confusão de sentimentos. Foi verdadeiro dentro daquilo que eu era e da maneira como sabia amar naquela época.</p>
+          <p class="pausa">Depois, o sentimento encontrou outras formas de existir.</p>
+          <p>A amizade chegou a ocupar um espaço tão bonito quanto aquele que o amor havia ocupado anteriormente. E, mesmo quando as coisas mudaram, algumas características daquele antigo encantamento continuaram comigo.</p>
+          <p>Ainda havia uma admiração quase exagerada pelo seu sorriso. Ainda me distraía com seus olhos. Ainda encontrava graça em suas manias e beleza em seus pequenos gestos. Às vezes, eu olhava para você e reconhecia aquela mesma menina por quem um dia havia me apaixonado.</p>
+          <p>E havia algo particularmente bonito nisso: eu já não precisava imaginar uma história romântica para encontrar felicidade na sua companhia.</p>
+          <p>Queria conversar, compartilhar acontecimentos, ouvir suas novidades, conhecer seus pensamentos e participar dos seus dias. Queria ser alguém com quem você pudesse contar, alguém que estivesse presente nas pequenas coisas, alguém cuja companhia também lhe fizesse bem.</p>
+          <p class="pausa">E, em algum momento, você se tornou minha irmã de coração.</p>
+          <p>Não sei se existe uma maneira suficientemente bonita de explicar isso. Mas havia em mim uma vontade genuína de vê-la crescer, conquistar suas coisas, encontrar felicidade e construir uma vida da qual pudesse se orgulhar.</p>
+          <p>Eu queria conhecer suas vitórias, ouvir suas reclamações, rir das suas histórias e estar presente nas pequenas banalidades que, no fim, são justamente aquelas que tornam a vida memorável.</p>
+          <p>E, mesmo quando o amor já não tinha a mesma forma, ainda havia vestígios dele na maneira como eu a admirava. Não necessariamente na vontade de viver uma história romântica, mas na ternura, na atenção e na intensidade com que eu continuava enxergando você.</p>
+          <p class="pausa">Acho que nunca fui muito discreta quando se tratava do meu fascínio.</p>
+          <p>E, falando em fascínio, também preciso confessar que existia ciúme. Um ciúme que não se limitava àquela antiga paixão.</p>
+          <p>Eu tinha ciúmes das pessoas que podiam estar perto de você de maneiras que eu não podia. Das pessoas que recebiam seus abraços, seus beijos, sua atenção e conheciam partes suas que eu também gostaria de conhecer. Tinha ciúmes de quem compartilhava a intimidade dos seus dias, sabia das suas novidades primeiro e ocupava espaços que, em algum momento, eu também desejei ocupar.</p>
+          <p>Mas meu ciúme ficava especialmente difícil de compreender quando pensava na maneira como algumas pessoas a tratavam.</p>
+          <p>Nunca consegui entender como alguém poderia ter a oportunidade de conhecer você tão de perto e ainda assim não perceber a preciosidade que tinha nas mãos. Como poderiam receber seu carinho, conhecer seu sorriso, ouvir sua voz e, mesmo assim, encontrar maneiras de machucar alguém que merecia tanta delicadeza?</p>
+          <p class="pausa">Eu tinha vontade de perguntar se aquelas pessoas realmente enxergavam você.</p>
+          <p>Se percebiam a beleza que existia na sua maneira de rir, se compreendiam o privilégio de receber sua confiança, se sabiam o quanto deveriam ter cuidado com aquilo que você lhes entregava.</p>
+          <p>Porque, aos meus olhos, você era alguém que merecia ser tratada com uma atenção quase absurda.</p>
+          <p>Eu queria que nunca precisasse duvidar de si mesma por causa de alguém. Queria que ninguém a fizesse acreditar que precisava implorar por carinho, disputar atenção ou diminuir sua própria importância para ser amada.</p>
+          <p>Talvez houvesse um pouco de egoísmo meu em tudo isso. Talvez uma parte de mim desejasse ter sido aquela pessoa capaz de lhe proporcionar tudo aquilo. Mas, acima de qualquer desejo pessoal, eu realmente queria que você fosse feliz.</p>
+          <p class="pausa">E ainda quero.</p>
+          <p>Não sei se você compreendeu alguma vez o tamanho da admiração que eu tinha por você. Talvez eu tenha sido exagerada em alguns momentos, talvez tenha sentido coisas que nem eu mesma sabia organizar. Talvez tenha colocado você em tantos pensamentos que, se eles pudessem ser transformados em páginas, teríamos uma biblioteca inteira dedicada às suas pequenas particularidades.</p>
+          <p class="pausa">Mas foi assim que aconteceu.</p>
+          <p>Você foi minha paixão em uma época, minha amiga em outra e minha irmã em tantas outras ocasiões. E, em todas essas formas, existiu um carinho verdadeiro.</p>
+          <p>Não quero que pense que precisa ter sido perfeita para merecer tudo isso. Não era necessário. Você tinha seus defeitos, suas contradições, seus dias difíceis e suas próprias dificuldades. Eu também tinha as minhas. E talvez seja justamente por isso que gosto tanto de lembrar que, apesar de todas as imperfeições, existiram momentos tão genuinamente nossos.</p>
+          <p>Se algum dia alguém me perguntar sobre as amizades que marcaram minha vida, seu nome certamente estará entre elas.</p>
+          <p>Talvez eu não consiga contar todas as histórias. Talvez esqueça a sequência dos acontecimentos, confunda algumas datas e já não me lembre de determinadas conversas. Mas duvido que consiga esquecer a sensação de rir com você, de dividir aquelas pequenas bobagens e de ter encontrado em alguém uma companhia que, por muito tempo, significou tanto.</p>
+          <p>E, entre tantas lembranças, espero que você também guarde algumas das nossas com carinho.</p>
+          <p>Quem sabe um dia se lembre daquele sorteio online e da minha pequena fraude acadêmica. Quem sabe ainda consiga visualizar nossas palhaçadas no CF20, os pratos, aquela comida questionável e o infame mingau de arroz que jamais deveria ter recebido autorização para ser servido.</p>
+          <p>Quem sabe se lembre daquela sala de aula, da cadeira encostada à parede e de quantas vezes fez de mim seu travesseiro improvisado.</p>
+          <p class="pausa">Eu certamente gostaria de saber que, ao lembrar dessas coisas, você também sorriu.</p>
+          <p>Porque, no fim, são essas pequenas lembranças que tornam uma história tão particular. Não precisamos ter vivido acontecimentos extraordinários para que algo tenha sido especial. Às vezes, a grandeza está justamente naquilo que parecia não ter importância alguma.</p>
+          <p class="pausa">E você esteve em muitos desses momentos.</p>
+          <p class="pausa">Por isso, quero que saiba que desejo coisas lindas para sua vida.</p>
+          <p>Que encontre tudo aquilo que procura, mas também que seja surpreendida por coisas que sequer imaginava desejar. Que tenha coragem de mudar, de recomeçar, de experimentar e de descobrir que o mundo ainda guarda muitas possibilidades.</p>
+          <p>Que realize seus sonhos, inclusive aqueles que ainda não contou a ninguém. Que conheça lugares bonitos, tenha oportunidades maravilhosas, conquiste sua independência e encontre tranquilidade para viver sem precisar se preocupar constantemente com o amanhã.</p>
+          <p>Desejo-lhe viagens, fotografias bonitas, tardes tranquilas, noites divertidas, músicas que se tornem suas favoritas e pessoas com quem possa rir até a barriga doer.</p>
+          <p>Desejo que nunca lhe faltem boas amizades. Daquelas que aparecem para ficar, que lembram de você sem precisar de um motivo, que comemoram suas conquistas e que não transformam a amizade em uma disputa por atenção. Pessoas que conheçam suas manias e gostem de você também por causa delas.</p>
+          <p class="pausa">E, falando de amor, desejo que seja muito amada.</p>
+          <p>Se ainda existe alguém compartilhando a vida com você, espero que essa pessoa saiba a sorte que tem. Que cuide dos seus sentimentos, respeite seus limites, admire suas particularidades e compreenda que amar você não deveria ser uma tarefa complicada. Que exista reciprocidade, companheirismo, respeito e, principalmente, paz. Que vocês possam construir algo bonito, sem precisar machucar uma à outra para aprender a permanecer.</p>
+          <p>E, caso os caminhos tenham tomado direções diferentes, espero que um dia encontre alguém extraordinário. Alguém que se encante com seus cachos, que goste da sua risada, que admire seus olhos e que encontre beleza nas mesmas pequenas coisas que um dia tanto me encantaram.</p>
+          <p class="pausa">Alguém que não se canse de descobrir você.</p>
+          <p>Que essa pessoa saiba ouvir suas histórias, mesmo aquelas que já contou inúmeras vezes. Que tenha paciência com seus dias difíceis, que celebre suas vitórias e que nunca faça você sentir que seu carinho é excessivo ou que sua presença é inconveniente.</p>
+          <p class="pausa">Que a ame com uma delicadeza imensa.</p>
+          <p class="pausa">E, se possível, que a ame ainda mais do que eu algum dia soube amar.</p>
+          <p>Quero que tenha uma vida bonita, Emilly. Não necessariamente perfeita, porque sei que a perfeição é uma exigência impossível, mas uma vida na qual os dias difíceis não sejam maiores do que sua capacidade de atravessá-los.</p>
+          <p class="pausa">Que continue sendo você.</p>
+          <p>Que não perca essa sua maneira particular de existir. Que continue rindo das coisas bobas, fazendo suas brincadeiras, cultivando seus gostos e descobrindo novos interesses. Que seus cachinhos continuem acompanhando suas histórias e que aquele sorriso, pelo qual eu tinha uma admiração quase ridícula, encontre cada vez mais motivos para aparecer.</p>
+          <p class="pausa">E, por favor, nunca pense que precisa ser menos para caber na vida de alguém.</p>
+          <p>Você não precisa ser mais bonita, mais interessante, mais engraçada ou mais fácil de lidar para merecer amor. Espero que encontre pessoas diante das quais possa simplesmente existir, sem precisar representar uma versão mais conveniente de si mesma.</p>
+          <p>Também espero que tenha orgulho da pessoa que está se tornando. Que olhe para trás e reconheça o quanto cresceu, o quanto superou e quantas coisas ainda é capaz de realizar.</p>
+          <p>Eu gostaria muito que pudesse se enxergar, por alguns instantes, através dos olhos com que eu a enxergava naquela época. Talvez entendesse por que eu reparava tanto em você. Talvez compreendesse por que seus pequenos gestos conseguiam ocupar tanto espaço nos meus pensamentos. Talvez percebesse que havia alguém que encontrava beleza em você até quando você provavelmente não estava tentando ser bonita.</p>
+          <p class="pausa">E não estou falando apenas da aparência.</p>
+          <p>Estou falando da pessoa que conheci, das suas particularidades, da sua companhia e das pequenas coisas que tornavam você diferente de todas as outras pessoas que passaram pela minha vida.</p>
+          <p>Não sei se algum dia conseguirei explicar completamente o tamanho dessa admiração. Mas espero que, de alguma maneira, consiga compreender que foi muito querida.</p>
+          <p class="pausa">Obrigada por ter sido tantas coisas bonitas na minha vida.</p>
+          <p>Pela menina que um dia me encantou, pela amiga com quem dividi tantas bobagens, pela irmã que cheguei a enxergar em você e por todas as pequenas versões suas que tive o privilégio de conhecer.</p>
+          <p>Se eu pudesse escolher uma única coisa para lhe deixar, seria o desejo de que nunca lhe falte amor. Não apenas o amor romântico, mas aquele que aparece nas amizades, na família, nas pequenas gentilezas, na maneira como as pessoas cuidam umas das outras e, sobretudo, na maneira como você aprende a cuidar de si mesma.</p>
+          <p>Seja feliz nas coisas grandes e nas pequenas. Seja feliz quando conquistar o que tanto deseja, mas também quando estiver simplesmente sentada, sem grandes planos, aproveitando uma tarde qualquer.</p>
+          <p>Continue colecionando histórias. Continue conhecendo pessoas. Continue descobrindo o mundo e a si mesma.</p>
+          <p class="pausa">E nunca deixe que a vida lhe convença de que existe pouco de extraordinário em você.</p>
+          <p>Talvez eu não tenha conseguido lhe dizer tudo isso quando deveria. Talvez muitas dessas palavras tenham chegado tarde, talvez algumas sequer encontrem espaço para serem compreendidas da maneira como imaginei. Mas não gostaria que o tempo me impedisse de reconhecer a importância que você teve.</p>
+          <p>Há pessoas que passam pela nossa vida e deixam lembranças. Outras deixam costumes, expressões, pequenas referências que continuam aparecendo mesmo quando já não fazem parte da rotina. E existem aquelas que, de alguma maneira, acabam se tornando parte da nossa própria história.</p>
+          <p class="pausa">Você foi uma dessas pessoas.</p>
+          <p>E, se algum dia se lembrar de mim, espero que também encontre alguma coisa bonita para guardar. Uma risada, uma brincadeira, uma das nossas situações absurdas ou simplesmente a lembrança de alguém que gostava muito de estar perto de você.</p>
+          <p>Que a vida lhe seja gentil, Emilly. Que seus próximos anos sejam repletos de conquistas, descobertas, saúde, tranquilidade e amores verdadeiros.</p>
+          <p>Que você receba tudo aquilo que merece e que nunca precise duvidar do quanto é digna de coisas boas.</p>
+          <p>E que, mesmo quando os dias não forem tão bonitos, sempre exista alguma razão para continuar acreditando que coisas melhores estão por vir.</p>
+          <p class="fecho">Com carinho, com a admiração que tantas vezes não soube traduzir e com todos os desejos sinceros de felicidade que cabem nestas páginas,</p>
+          <p class="assinatura">Sara.</p>
+        </article>
+
+        <div class="letter__end" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/galaxy.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
